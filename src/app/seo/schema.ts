@@ -89,12 +89,22 @@ export function creativeWorkSchema(opts: {
   };
 }
 
+/**
+ * Google's ProfilePage validator wants a full ISO 8601 DateTime
+ * (date, time and timezone) for dateCreated/dateModified. A bare
+ * "YYYY-MM-DD" from frontmatter is flagged as an invalid datetime,
+ * so pad it to midnight UTC.
+ */
+function toIsoDateTime(value: string): string {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00+00:00` : value;
+}
+
 export function profilePageSchema(opts: { path: string; name?: string; dateModified?: string }) {
   return {
     "@type": "ProfilePage",
     url: canonicalUrl(opts.path),
     ...(opts.name ? { name: opts.name } : {}),
-    ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
+    ...(opts.dateModified ? { dateModified: toIsoDateTime(opts.dateModified) } : {}),
     mainEntity: { "@id": ORG_ID },
   };
 }
