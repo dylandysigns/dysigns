@@ -445,7 +445,7 @@ export function LeadForm() {
             className="lf-area"
             rows={1}
             value={idea}
-            onChange={(e) => setIdea(e.target.value.slice(0, 600))}
+            onChange={(e) => setIdea(e.target.value)}
             onKeyDown={(e) => {
               // Enter sends, Shift+Enter starts a new line
               if (e.key === "Enter" && !e.shiftKey) {

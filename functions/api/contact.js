@@ -162,7 +162,7 @@ async function sendEmail(apiKey, message) {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_EMAIL = 254;
-const MAX_MESSAGE = 5000;
+const MAX_MESSAGE = 20000;
 const MAX_FIELD = 120;
 
 function redirect(path) {
@@ -223,7 +223,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   const email = String(form.get("email") ?? "").trim();
-  let message = String(form.get("message") ?? "").trim();
+  let message = String(form.get("message") ?? "").replace(/\r\n?/g, "\n").trim();
   let name = String(form.get("name") ?? "").trim().slice(0, MAX_FIELD);
   let phone = String(form.get("phone") ?? "").trim().slice(0, MAX_FIELD);
   const lang = form.get("lang") === "nl" ? "nl" : "en";
