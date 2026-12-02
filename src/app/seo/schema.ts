@@ -1,4 +1,4 @@
-import { SITE_URL, alternateUrl, canonicalUrl } from "./meta";
+import { OG_IMAGE, SITE_URL, alternateUrl, canonicalUrl } from "./meta";
 
 // Typed schema.org helper functions (fase 4) — every page-type schema is
 // built here, never as a hand-written JSON string on the page itself.
@@ -89,12 +89,22 @@ export function creativeWorkSchema(opts: {
   };
 }
 
+/**
+ * Google's ProfilePage and Article reports want a full ISO 8601 DateTime
+ * (date, time and timezone) for dateCreated/dateModified. A bare
+ * "YYYY-MM-DD" from frontmatter is flagged as an invalid datetime,
+ * so pad it to midnight UTC.
+ */
+function toIsoDateTime(value: string): string {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00+00:00` : value;
+}
+
 export function profilePageSchema(opts: { path: string; name?: string; dateModified?: string }) {
   return {
     "@type": "ProfilePage",
     url: canonicalUrl(opts.path),
     ...(opts.name ? { name: opts.name } : {}),
-    ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
+    ...(opts.dateModified ? { dateModified: toIsoDateTime(opts.dateModified) } : {}),
     mainEntity: { "@id": ORG_ID },
   };
 }
@@ -105,16 +115,20 @@ export function articleSchema(opts: {
   path: string;
   datePublished: string;
   dateModified?: string;
+  image?: string;
 }) {
   return {
     "@type": "BlogPosting",
     headline: opts.headline,
     description: opts.description,
     url: canonicalUrl(opts.path),
+    // Google's Article report flags a missing image; fall back to the
+    // site-wide 1200x630 og-cover until insights get their own visual.
+    image: opts.image ?? OG_IMAGE,
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
-    datePublished: opts.datePublished,
-    dateModified: opts.dateModified ?? opts.datePublished,
+    datePublished: toIsoDateTime(opts.datePublished),
+    dateModified: toIsoDateTime(opts.dateModified ?? opts.datePublished),
   };
 }
 
