@@ -22,6 +22,7 @@ export function ContentPage({
   robots,
   path: pathOverride,
   extraSchema,
+  dateLabel,
   children,
 }: {
   entry: ContentEntry;
@@ -36,6 +37,9 @@ export function ContentPage({
   /** Page-type schema (Service/CreativeWork/ProfilePage/...) from
    * src/app/seo/schema.ts — appended alongside the BreadcrumbList. */
   extraSchema?: object[];
+  /** Label shown above the intro with the entry's lastUpdated date, e.g.
+   * "Last updated" on articles. Left out, no date is shown. */
+  dateLabel?: string;
   /** Rendered after the markdown body — for component-driven sections
    * (fase 6 related-cases, author byline) that can't live in static
    * markdown because they depend on other content entries. */
@@ -98,6 +102,27 @@ export function ContentPage({
         >
           {heading}
         </h1>
+
+        {dateLabel && entry.frontmatter.lastUpdated && (
+          <p
+            className="mt-4"
+            style={{
+              fontSize: ".78rem",
+              letterSpacing: ".02em",
+              color: "rgba(var(--page-fg-rgb), .5)",
+            }}
+          >
+            {dateLabel}{" "}
+            <time dateTime={entry.frontmatter.lastUpdated}>
+              {new Intl.DateTimeFormat(lang === "nl" ? "nl-NL" : "en-GB", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+                timeZone: "UTC",
+              }).format(new Date(`${entry.frontmatter.lastUpdated}T00:00:00Z`))}
+            </time>
+          </p>
+        )}
 
         {entry.frontmatter.answerBlock && (
           <p

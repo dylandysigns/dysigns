@@ -329,12 +329,31 @@ async function run() {
     console.log(`prerendered ${url} -> ${path.relative(distDir, outPath)}`);
   }
 
+  // hreflang alternates in the sitemap as well as in each page's <head>:
+  // Google reads both, and the sitemap is the one place where every EN/NL
+  // pair is listed together. Only pairs where both versions are in the
+  // sitemap get alternates (e.g. /thank-you has no Dutch twin).
+  const sitemapUrls = new Set(sitemapEntries.map((e) => e.url));
+  function alternatesFor(url) {
+    const isNl = url === "/nl" || url.startsWith("/nl/");
+    const en = isNl ? (url.slice(3) || "/") : url;
+    const nl = isNl ? url : (url === "/" ? "/nl" : `/nl${url}`);
+    if (!sitemapUrls.has(en) || !sitemapUrls.has(nl)) return "";
+    return [
+      ["en", en],
+      ["nl", nl],
+      ["x-default", en],
+    ]
+      .map(([lang, u]) => `\n    <xhtml:link rel="alternate" hreflang="${lang}" href="${canonicalUrl(u)}"/>`)
+      .join("");
+  }
+
   const sitemapXml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ...sitemapEntries.map((e) => {
       const lastmodTag = e.lastmod ? `\n    <lastmod>${e.lastmod}</lastmod>` : "";
-      return `  <url>\n    <loc>${canonicalUrl(e.url)}</loc>${lastmodTag}\n    <priority>${e.priority}</priority>\n    <changefreq>${e.changefreq}</changefreq>\n  </url>`;
+      return `  <url>\n    <loc>${canonicalUrl(e.url)}</loc>${lastmodTag}\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>${alternatesFor(e.url)}\n  </url>`;
     }),
     "</urlset>",
     "",

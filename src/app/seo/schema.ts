@@ -11,6 +11,7 @@ import { OG_IMAGE, SITE_URL, alternateUrl, canonicalUrl } from "./meta";
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const LOCAL_BUSINESS_ID = `${SITE_URL}/#localbusiness`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
 
 // Areas named in the Service schema of the local landing pages. Kept in
 // line with the LocalBusiness areaServed list in index.html.
@@ -116,12 +117,20 @@ export function articleSchema(opts: {
   datePublished: string;
   dateModified?: string;
   image?: string;
+  lang?: "en" | "nl";
+  wordCount?: number;
 }) {
+  const url = canonicalUrl(opts.path);
   return {
     "@type": "BlogPosting",
+    "@id": `${url}#article`,
     headline: opts.headline,
     description: opts.description,
-    url: canonicalUrl(opts.path),
+    url,
+    mainEntityOfPage: url,
+    inLanguage: opts.lang === "nl" ? "nl-NL" : "en",
+    isPartOf: { "@id": WEBSITE_ID },
+    ...(opts.wordCount ? { wordCount: opts.wordCount } : {}),
     // Google's Article report flags a missing image; fall back to the
     // site-wide 1200x630 og-cover until insights get their own visual.
     image: opts.image ?? OG_IMAGE,
@@ -129,6 +138,41 @@ export function articleSchema(opts: {
     publisher: { "@id": ORG_ID },
     datePublished: toIsoDateTime(opts.datePublished),
     dateModified: toIsoDateTime(opts.dateModified ?? opts.datePublished),
+  };
+}
+
+/**
+ * Overview pages (/work, /insights): a CollectionPage whose mainEntity is
+ * an ItemList of the pages it links to, so search and AI engines see the
+ * full set of cases or articles as one list instead of loose links.
+ */
+export function collectionPageSchema(opts: {
+  name: string;
+  description: string;
+  path: string;
+  lang?: "en" | "nl";
+  items: { name: string; path: string }[];
+}) {
+  const url = canonicalUrl(opts.path);
+  return {
+    "@type": "CollectionPage",
+    "@id": `${url}#collection`,
+    name: opts.name,
+    description: opts.description,
+    url,
+    inLanguage: opts.lang === "nl" ? "nl-NL" : "en",
+    isPartOf: { "@id": WEBSITE_ID },
+    publisher: { "@id": ORG_ID },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: opts.items.length,
+      itemListElement: opts.items.map((item, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: item.name,
+        url: canonicalUrl(item.path),
+      })),
+    },
   };
 }
 
