@@ -199,6 +199,7 @@ export const projects: Project[] = [
   },
   {
     slug: "verkeersschool-beckers-branding",
+    customSeo: true,
     title: "Verkeersschool Beckers Branding",
     category: "Social Media Management",
     tags: ["Branding", "Print", "Web"],
@@ -225,6 +226,7 @@ export const projects: Project[] = [
   },
   {
     slug: "powermobile",
+    customSeo: true,
     title: "PowerMobile",
     category: "Digital",
     tags: ["UX Design", "Development", "Mobile App", "Dashboard", "SaaS"],

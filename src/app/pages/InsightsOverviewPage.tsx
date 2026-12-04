@@ -4,6 +4,7 @@ import { ContentPage } from "../components/ContentPage";
 import { TransitionLink } from "../components/TransitionLink";
 import { getLocalizedContent, getAllInsights } from "../content/loadContent";
 import { useLanguage } from "../hooks/useLanguage";
+import { collectionPageSchema } from "../seo/schema";
 
 export default function InsightsOverviewPage() {
   const { t, lang } = useLanguage();
@@ -16,6 +17,18 @@ export default function InsightsOverviewPage() {
       entry={entry}
       eyebrow={t("nav.insights")}
       breadcrumb={[{ label: t("breadcrumb.home"), href: "/" }, { label: t("nav.insights") }]}
+      extraSchema={[
+        collectionPageSchema({
+          name: entry.frontmatter.heading || entry.frontmatter.title,
+          description: entry.frontmatter.description,
+          path: lang === "nl" ? "/nl/insights" : "/insights",
+          lang,
+          items: insights.map((a) => ({
+            name: a.frontmatter.heading || a.frontmatter.title,
+            path: `${lang === "nl" ? "/nl" : ""}/insights/${a.frontmatter.slug}`,
+          })),
+        }),
+      ]}
     >
       {insights.length > 0 && (
         <div className="mt-10 flex flex-col">

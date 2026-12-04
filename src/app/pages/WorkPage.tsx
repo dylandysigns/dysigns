@@ -10,6 +10,7 @@ import { Seo } from "../components/Seo";
 import { LazyVideo } from "../components/LazyVideo";
 import { getLocalizedContent } from "../content/loadContent";
 import { tileSubtitle } from "../data/workBlurbs";
+import { breadcrumbListSchema, collectionPageSchema } from "../seo/schema";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -166,6 +167,25 @@ export default function WorkPage() {
         description={entry.frontmatter.description}
         path="/work"
         lastmod={entry.frontmatter.lastUpdated}
+        schema={[
+          breadcrumbListSchema(
+            [
+              { name: t("breadcrumb.home"), path: "/" },
+              { name: t("nav.work"), path: "/work" },
+            ],
+            lang,
+          ),
+          collectionPageSchema({
+            name: t("work.title"),
+            description: entry.frontmatter.description,
+            path: lang === "nl" ? "/nl/work" : "/work",
+            lang,
+            items: projectEntries.map(({ project }) => ({
+              name: project.title,
+              path: `${lang === "nl" ? "/nl" : ""}/work/${project.slug}`,
+            })),
+          }),
+        ]}
       />
       <div className="w-full">
         <div className="mb-8 md:mb-12">

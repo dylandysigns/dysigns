@@ -165,6 +165,8 @@ const dict: Record<string, Record<Lang, string>> = {
   "breadcrumb.home": { en: "Home", nl: "Home" },
   "nav.insights": { en: "Insights", nl: "Inzichten" },
   "insights.readMore": { en: "Read article", nl: "Lees artikel" },
+  "insights.updated": { en: "Last updated", nl: "Laatst bijgewerkt" },
+  "insights.more": { en: "More insights", nl: "Meer inzichten" },
   "privacy.eyebrow": { en: "Privacy", nl: "Privacy" },
   "footer.privacyLink": { en: "Privacy policy", nl: "Privacybeleid" },
   "services.title": { en: "Services", nl: "Diensten" },
@@ -717,6 +719,14 @@ nl: "We zijn gestart als UX en UI designers met een sterke drang om te groeien e
     en: "Verkeersschool Beckers Branding",
     nl: "Verkeersschool Beckers Branding",
   },
+  "project.verkeersschool-beckers-branding.seoTitle": {
+    en: "Verkeersschool Beckers: Driving School Branding | DYSIGNS",
+    nl: "Verkeersschool Beckers: rebranding en logo-ontwerp | DYSIGNS",
+  },
+  "project.verkeersschool-beckers-branding.seoDescription": {
+    en: "A new brand identity for Verkeersschool Beckers: logo redesign, visual identity, vehicle branding, social media assets and a redesigned website.",
+    nl: "Nieuwe merkidentiteit voor Verkeersschool Beckers: logo-redesign, huisstijl, voertuigbestickering, social media en een vernieuwde website.",
+  },
   "project.verkeersschool-beckers-branding.overview": {
     en: "For Verkeersschool Beckers, we developed a complete new brand identity to modernize and professionalize their presence in the Dutch market. The project included a full logo redesign, visual identity system, and consistent brand application across all touchpoints.\n\nWe translated the new identity into social media assets, vehicle branding, and a fully redesigned website. The result is a cohesive and recognizable brand that builds trust and stands out both online and on the road.",
     nl: "Voor Verkeersschool Beckers ontwikkelden we een compleet nieuwe merkidentiteit om hun uitstraling in de Nederlandse markt te moderniseren en te professionaliseren. Het project bestond uit een volledige logo redesign, een visueel identiteitssysteem en consistente merktoepassing over alle touchpoints.\n\nWe vertaalden de nieuwe identiteit door naar social media assets, voertuigbestickering en een volledig vernieuwde website. Het resultaat is een samenhangend en herkenbaar merk dat vertrouwen opbouwt en zowel online als op de weg opvalt.",
@@ -742,6 +752,14 @@ nl: "We zijn gestart als UX en UI designers met een sterke drang om te groeien e
   "project.powermobile.title": {
     en: "PowerMobile",
     nl: "PowerMobile",
+  },
+  "project.powermobile.seoTitle": {
+    en: "PowerMobile: Field App for Government Enforcement | DYSIGNS",
+    nl: "PowerMobile: veldapp voor toezicht en handhaving | DYSIGNS",
+  },
+  "project.powermobile.seoDescription": {
+    en: "We designed and built PowerMobile from scratch: a field app for VTH enforcement officers. User satisfaction rose from 15% to 40% after launch.",
+    nl: "We ontwierpen en bouwden PowerMobile vanaf nul: een veldapp voor handhavers in de VTH-sector. De tevredenheid steeg van 15% naar 40%.",
   },
   "project.powermobile.overview": {
     en: "The Challenge\n\nFor enforcement officers and other field workers in the VTH sector (Vergunning, Toezicht en Handhaving), the real work happens on the street. Yet these government professionals were using an outdated app that made case management in the field unnecessarily slow and cumbersome. There was an urgent need for a fast, reliable system that supported their work rather than slowing it down.\n\nThe Solution\n\nTo tackle this, I designed and developed PowerMobile entirely from scratch. As lead for both design and technical development, I built a modern, case-oriented system that makes permit and case management directly accessible in the field. The app features an intuitive interface for managing cases, consulting interactive maps, and tracking workflows, fully responsive across all devices.\n\nThe Result\n\nEvery part of PowerMobile was shaped around the day-to-day realities of government professionals. The impact was immediate: user satisfaction rose from 15% with the old system to over 40% with the new app.",
