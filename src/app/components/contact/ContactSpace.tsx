@@ -17,6 +17,16 @@ export function ContactSpace() {
     const canvas = ref.current;
     if (!canvas) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    /* The sky keeps the height the page had when it was set up. Otherwise it stretched along with
+       the form as a message was typed, and the stars jumped. Only a new window width sizes it again
+       (not a phone's address bar coming and going). */
+    let lockedWidth = 0;
+    const lock = () => {
+      canvas.style.height = "100%";
+      canvas.style.height = `${canvas.clientHeight}px`;
+      lockedWidth = window.innerWidth;
+    };
+    lock();
     let space: Space | null = null;
     try {
       space = createSpace(canvas);
@@ -52,13 +62,20 @@ export function ContactSpace() {
       else if (phase === "sent") wake = window.setTimeout(() => space?.start(), 1800);
       else if (phase === "failed") space.start();
     };
+    const onResize = () => {
+      if (window.innerWidth === lockedWidth) return;
+      lock();
+      space?.resize();
+    };
     window.addEventListener("dysigns:contact", onContact);
     window.addEventListener("pointermove", onMove, { passive: true });
-    
+    window.addEventListener("resize", onResize);
+
     return () => {
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("dysigns:contact", onContact);
-      
+      window.removeEventListener("resize", onResize);
+
       gsap.killTweensOf(s);
       space?.destroy();
     };
