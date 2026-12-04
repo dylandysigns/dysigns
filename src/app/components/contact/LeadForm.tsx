@@ -134,15 +134,17 @@ export function LeadForm() {
     setVerifyFailed(new URLSearchParams(window.location.search).get("error") === "verify");
   }, []);
 
-  // the description grows with what is typed
-  useEffect(() => {
+  // the description grows with what is typed, and again when it is clicked into or left, since
+  // its text is set smaller while it is in use (lead-form.css)
+  const fitArea = () => {
     const area = areaRef.current;
     if (!area) return;
     area.style.height = "auto";
     area.style.height = `${area.scrollHeight}px`;
-    // past its max height (lead-form.css) it scrolls inside itself, so the page keeps its height
+    // past its max height it scrolls inside itself, so the page keeps its height
     area.classList.toggle("is-capped", area.scrollHeight > area.clientHeight + 1);
-  }, [idea]);
+  };
+  useEffect(fitArea, [idea]);
 
   const notify = (state: "sending" | "sent" | "failed") =>
     window.dispatchEvent(new CustomEvent("dysigns:contact", { detail: state }));
@@ -448,6 +450,8 @@ export function LeadForm() {
             rows={1}
             value={idea}
             onChange={(e) => setIdea(e.target.value)}
+            onFocus={fitArea}
+            onBlur={fitArea}
             onKeyDown={(e) => {
               // Enter sends, Shift+Enter starts a new line
               if (e.key === "Enter" && !e.shiftKey) {

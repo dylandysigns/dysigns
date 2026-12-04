@@ -149,11 +149,23 @@
 .lf-area {
   line-height: 1.3;
 }
-/* The description is set smaller than the other three, so a few sentences fit in a couple of
-   lines; past five lines it scrolls inside itself instead of making the page taller, which would
-   make the space behind it jump. */
+/* At rest the description is as big as the other three. Once it is in use (focused or filled in)
+   only its text is set smaller and the field opens to a few lines, so a few sentences fit; past
+   five lines it scrolls inside itself instead of making the page taller. */
 .lf-row--idea {
-  font-size: clamp(17px, min(2vw, 3.4svh), 22px);
+  --lf-fs-msg: clamp(17px, calc(var(--lf-fs) * 0.65), 22px);
+}
+.lf-row--idea:focus-within .lf-field,
+.lf-row--idea.is-filled .lf-field {
+  font-size: var(--lf-fs-msg);
+}
+.lf-row--idea:focus-within .lf-icon,
+.lf-row--idea.is-filled .lf-icon {
+  margin-top: calc((1.3 * var(--lf-fs-msg) - 22px) / 2);
+}
+.lf-row--idea:focus-within .lf-area,
+.lf-row--idea.is-filled .lf-area {
+  min-height: calc(3 * 1.3em);
 }
 .lf-area {
   resize: none;
