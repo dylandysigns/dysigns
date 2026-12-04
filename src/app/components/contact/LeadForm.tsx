@@ -140,6 +140,8 @@ export function LeadForm() {
     if (!area) return;
     area.style.height = "auto";
     area.style.height = `${area.scrollHeight}px`;
+    // past its max height (lead-form.css) it scrolls inside itself, so the page keeps its height
+    area.classList.toggle("is-capped", area.scrollHeight > area.clientHeight + 1);
   }, [idea]);
 
   const notify = (state: "sending" | "sent" | "failed") =>
