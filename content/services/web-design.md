@@ -1,6 +1,6 @@
 ---
 title: "Web Design Agency Netherlands | Website Design | DYSIGNS"
-description: "DYSIGNS is a web design agency in the Netherlands. We design and build custom websites and Shopify stores: fast, findable and built to keep performing."
+description: "Web design agency in the Netherlands and official Shopify Partner. Custom websites and Shopify stores, designed and built by one team. Fast and findable."
 heading: "Web design and development"
 slug: "web-design"
 includes: "Shopify Partner development, custom themes, migrations, performance, technical SEO"

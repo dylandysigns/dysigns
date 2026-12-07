@@ -1,6 +1,6 @@
 ---
 title: "Website Laten Maken | Webdesign Bureau | DYSIGNS"
-description: "Maatwerk website laten maken? DYSIGNS is een webdesign bureau dat websites op maat en Shopify webshops ontwerpt en bouwt, als officieel Shopify Partner."
+description: "Maatwerk website laten maken? DYSIGNS is een webdesign bureau en officieel Shopify Partner: websites en webshops, ontworpen en gebouwd door één team."
 heading: "Maatwerk website laten maken"
 slug: "web-design"
 includes: "Shopify Partner development, custom thema's, migraties, performance, technische SEO"
