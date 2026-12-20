@@ -1,6 +1,6 @@
 ---
 title: "UX Designer Inhuren | UI en Product Designer | DYSIGNS"
-description: "UX designer inhuren voor je app, portaal of dashboard? DYSIGNS versterkt je productteam tijdelijk, van onderzoek en prototypes tot een designsysteem."
+description: "UX designer inhuren voor je app, portaal, dashboard of ERP? DYSIGNS versterkt je productteam tijdelijk, van onderzoek tot een designsysteem."
 heading: "UX designer inhuren?"
 headingLine: "Wij versterken je productteam."
 slug: "ux-designer-inhuren"
@@ -26,6 +26,10 @@ Je productteam mist een UX of UI designer, door verlof, groei of een deadline. W
 ### Een nieuw productidee
 
 Je hebt een idee voor een app, portaal of tool en wilt weten of het werkt voordat er gebouwd wordt. Wij maken een klikbaar prototype en testen het met echte gebruikers.
+
+### ERP en complexe bedrijfssoftware
+
+ERP-systemen, back-office tools en interne portalen waar medewerkers de hele dag in werken. Wij maken complexe schermen, formulieren en tabellen overzichtelijk, zodat werk sneller gaat en er minder fouten worden gemaakt.
 
 ### Een redesign
 
@@ -70,6 +74,10 @@ Ja. We sluiten aan bij je stand-ups, refinements en sprint reviews, en werken in
 ### Wat is het verschil met een UX/UI design bureau?
 
 Bij ons [UX/UI design bureau](/nl/ux-ui-design) nemen we een heel project voor onze rekening. Bij inhuren werken we in jouw team mee, op jouw planning en met jouw prioriteiten.
+
+### Ontwerpen jullie ook voor ERP-systemen?
+
+Ja. We ontwerpen schermen voor ERP, back-office en andere bedrijfssoftware met veel data en stappen. We praten met de mensen die er dagelijks in werken en ontwerpen flows die passen bij hun echte werk, ook als je ERP zelf maatwerk is of een standaardpakket met eigen modules.
 
 ### Kunnen jullie ook gebruikersonderzoek doen?
 

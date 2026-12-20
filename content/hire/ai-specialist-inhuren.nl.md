@@ -19,7 +19,7 @@ lastUpdated: "2026-12-20"
 
 ### Je team doet hetzelfde werk steeds opnieuw
 
-Facturen overtikken, leads opvolgen, rapportages samenstellen. Wij automatiseren het werk tussen je systemen, met AI waar beoordeling nodig is.
+Facturen overtikken, orders in je ERP zetten, leads opvolgen, rapportages samenstellen. Wij automatiseren het werk tussen je ERP, CRM, webshop en boekhouding, met AI waar beoordeling nodig is.
 
 ### Je wilt AI inzetten, maar weet niet waar
 
@@ -68,6 +68,10 @@ Dat kiezen we per situatie: welk taalmodel en welke automatiseringstool het best
 ### Is onze data veilig?
 
 We spreken vooraf af welke data waar naartoe gaat en kiezen diensten die daarbij passen. Gevoelige gegevens houden we zo veel mogelijk binnen je eigen systemen.
+
+### Kunnen jullie AI koppelen aan ons ERP?
+
+Ja. We koppelen AI en automatisering aan je ERP, zodat bijvoorbeeld orders, facturen en voorraad automatisch worden verwerkt en je team vragen kan stellen over de data die erin staat.
 
 ### Hebben we eigen developers nodig?
 

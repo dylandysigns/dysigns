@@ -152,7 +152,7 @@ export function HirePage({ slug }: { slug: string }) {
             <h2 className="mb-8" style={h2Style}>
               Wanneer huur je ons in?
             </h2>
-            <div className="hire-grid">
+            <div className={situations.length % 2 === 0 ? "hire-grid hire-grid--even" : "hire-grid"}>
               {situations.map((item) => (
                 <div
                   key={item.title}
@@ -285,7 +285,7 @@ export function HirePage({ slug }: { slug: string }) {
         .hire-hero-image { aspect-ratio: 4 / 3; }
         @media (min-width: 768px) { .hire-hero-image { aspect-ratio: 16 / 8; } }
         .hire-grid { display: grid; grid-template-columns: 1fr; gap: .9rem; }
-        @media (min-width: 768px) { .hire-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (min-width: 768px) { .hire-grid { grid-template-columns: repeat(3, 1fr); } .hire-grid--even { grid-template-columns: repeat(2, 1fr); } }
         .hire-steps { margin-top: 1.5rem; }
         @media (min-width: 768px) {
           .hire-steps-wrap { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; align-items: start; }

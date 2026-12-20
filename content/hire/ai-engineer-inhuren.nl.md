@@ -24,7 +24,7 @@ Zoeken in gewone taal, samenvattingen, slimme suggesties of een assistent in je 
 
 ### Een AI-agent of automatisering
 
-Een agent die terugkerend werk zelfstandig oppakt: mails sorteren, gegevens uit documenten halen, systemen bijwerken. Met duidelijke grenzen en een mens die meekijkt waar dat nodig is.
+Een agent die terugkerend werk zelfstandig oppakt: mails sorteren, gegevens uit documenten halen, orders en voorraad in je ERP bijwerken. Met duidelijke grenzen en een mens die meekijkt waar dat nodig is.
 
 ### Extra capaciteit voor je team
 
@@ -68,7 +68,7 @@ We kiezen per situatie het model dat past bij de taak, je budget en je eisen aan
 
 ### Kunnen jullie AI koppelen aan onze eigen data?
 
-Ja. We laten een taalmodel antwoorden vanuit je eigen documenten, database of kennisbank, zodat antwoorden kloppen met jouw informatie.
+Ja. We laten een taalmodel werken met je eigen documenten, database, kennisbank of ERP, zodat antwoorden en acties kloppen met jouw informatie.
 
 ### Werken jullie in onze codebase?
 
