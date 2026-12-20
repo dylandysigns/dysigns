@@ -33,7 +33,27 @@ Apps voor inspectie, toezicht, onderhoud en beheer van de openbare ruimte. Ontwo
 
 ### Designsystemen en toegankelijkheid
 
-Een designsysteem opbouwen of verder ontwikkelen, op basis van NL Design System, de Rijkshuisstijl of je eigen huisstijl. Alles toegankelijk volgens WCAG, zodat je voldoet aan de wettelijke eisen.
+Een designsysteem opbouwen of verder ontwikkelen, op basis van NL Design System, de Rijkshuisstijl of je eigen huisstijl. Alles toegankelijk volgens WCAG, voor applicaties in de cloud of on-premise.
+
+## Extra: Herkenbare situaties binnen de overheid
+
+Deze situaties zien we steeds terug in opdrachten van overheidsorganisaties. Bij elk ervan kunnen we helpen, als designer in je team of samen met je developers.
+
+### Een verouderd systeem dat gefaseerd wordt vernieuwd
+
+Een organisatie vervangt stap voor stap haar oude applicaties, terwijl het werk gewoon doorgaat. Er ligt al een designsysteem van een vorige designer, maar dat moet verder groeien zonder dat elk team zijn eigen variant bouwt. Wij nemen het designsysteem over, houden componenten generiek en zorgen dat elke nieuwe module aansluit op wat er al is.
+
+### Formulieren digitaliseren onder tijdsdruk
+
+Honderden papieren en PDF-formulieren moeten binnen een vaste termijn digitaal, begrijpelijk en toegankelijk worden. Wij analyseren de bestaande formulieren, ontwerpen een vaste aanpak met herbruikbare patronen en schrijven de microcopy in begrijpelijke taal, zodat het team in tempo kan doorwerken.
+
+### Te veel telefoontjes en vragen aan de balie
+
+Inwoners bellen omdat ze online niet vinden wat ze zoeken of halverwege een aanvraag vastlopen. Wij onderzoeken waar het misgaat, testen met inwoners en verbeteren de online dienstverlening, zodat meer contact digitaal en zelfstandig kan.
+
+### Medewerkers die tussen systemen schakelen
+
+Medewerkers werken met meerdere applicaties naast elkaar, typen gegevens over en houden lijstjes bij in Excel om overzicht te houden. Wij brengen het werkproces in kaart met de mensen zelf en ontwerpen één overzichtelijk scherm waar het werk samenkomt, ook als de systemen erachter blijven bestaan.
 
 ## How it works
 
@@ -74,6 +94,10 @@ Ja. We ontwerpen met de componenten en richtlijnen van NL Design System, de Rijk
 ### Kunnen jullie een bestaand designsysteem verder ontwikkelen?
 
 Ja. We gebruiken bestaande componenten waar het kan en maken nieuwe zo generiek mogelijk, zodat het designsysteem bruikbaar blijft voor alle teams.
+
+### Ontwerpen jullie ook voor on-premise applicaties?
+
+Ja. Veel overheidssoftware draait on-premise, binnen het eigen netwerk en de eigen beveiligingseisen. We ontwerpen en bouwen voor on-premise, cloud en hybride omgevingen, en houden rekening met wat er binnen jullie infrastructuur kan en mag.
 
 ### Hoe kunnen we jullie inhuren?
 
