@@ -22,6 +22,9 @@ export interface PageMeta {
    * Left undefined for pages with no content file (legacy routes);
    * the sitemap generator omits <lastmod> rather than inventing one. */
   lastmod?: string;
+  /** Dutch-only page (no English mirror): hreflang lists only the Dutch
+   * URL, and x-default points there too. */
+  nlOnly?: boolean;
 }
 
 // Netlify serves every prerendered route from its own directory

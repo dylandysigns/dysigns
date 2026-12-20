@@ -99,9 +99,13 @@ export function Seo(meta: PageMeta) {
     setMetaByName("description", meta.description);
     setMetaByName("robots", meta.robots ?? DEFAULT_ROBOTS);
     setCanonicalLink(canonicalUrl(effectivePath));
-    setHreflangLink("en", alternateUrl(meta.path, "en"));
+    if (meta.nlOnly) {
+      document.querySelector('link[rel="alternate"][hreflang="en"]')?.remove();
+    } else {
+      setHreflangLink("en", alternateUrl(meta.path, "en"));
+    }
     setHreflangLink("nl", alternateUrl(meta.path, "nl"));
-    setHreflangLink("x-default", alternateUrl(meta.path, "en"));
+    setHreflangLink("x-default", alternateUrl(meta.path, meta.nlOnly ? "nl" : "en"));
     setMetaByProperty("og:title", meta.title);
     setMetaByProperty("og:description", meta.description);
     setMetaByProperty("og:url", canonicalUrl(effectivePath));
@@ -122,7 +126,7 @@ export function Seo(meta: PageMeta) {
     // freshly-built array of object literals on every render; comparing
     // its JSON string (not the reference) avoids re-running this effect
     // on every render while still reacting to actual content changes.
-  }, [meta.title, meta.description, meta.path, meta.ogType, meta.robots, meta.image, meta.imageAlt, lang, JSON.stringify(meta.schema)]);
+  }, [meta.title, meta.description, meta.path, meta.ogType, meta.robots, meta.image, meta.imageAlt, meta.nlOnly, lang, JSON.stringify(meta.schema)]);
 
   return null;
 }

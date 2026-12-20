@@ -3,7 +3,7 @@ import { Mail, Instagram } from "lucide-react";
 import { siteContent } from "../data/content";
 import { TransitionLink } from "./TransitionLink";
 import { useCursor } from "../hooks/useCursor";
-import { useLanguage } from "../hooks/useLanguage";
+import { toLangPath, useLanguage } from "../hooks/useLanguage";
 import { useLocation } from "react-router";
 import logoImg from "../../assets/dysigns_white.png";
 import { crawlHref } from "../seo/href";
@@ -108,8 +108,8 @@ export function Footer() {
   const { pathname } = useLocation();
   // Real, crawlable link to the same page in the other language (the header
   // toggle is a button, which search engines cannot follow).
-  const bare = pathname.replace(/^\/nl(?=\/|$)/, "") || "/";
-  const otherLangHref = lang === "en" ? (bare === "/" ? "/nl/" : `/nl${bare}`) : bare;
+  // toLangPath also sends Dutch-only pages to their English service page.
+  const otherLangHref = crawlHref(toLangPath(pathname, lang === "en" ? "nl" : "en"));
   const footerRef = useRef<HTMLElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
 

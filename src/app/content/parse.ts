@@ -31,7 +31,7 @@ export interface ParsedEntry {
 /** Files read section-by-section via getProcessSteps, getAfterLaunchContent,
  * getServiceIncludes and getSectionParagraph. Add a pattern here if a new
  * page starts reading `entry.rawBody`. */
-export const RAW_BODY_FILES = [/\/content\/home(\.nl)?\.md$/, /\/content\/services\//];
+export const RAW_BODY_FILES = [/\/content\/home(\.nl)?\.md$/, /\/content\/services\//, /\/content\/hire\//];
 
 // Pulls the "## Veelgestelde vragen" section out of the raw markdown body
 // and splits it into {question, answer} pairs on its "### " sub-headings.

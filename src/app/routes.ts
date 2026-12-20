@@ -17,6 +17,15 @@ import {
   WebDesignAlmerePage,
   WebDesignAmsterdamPage,
 } from "./pages/ServicePages";
+import {
+  WebdesignerInhurenPage,
+  UxDesignerInhurenPage,
+  UxDesignerOverheidPage,
+  ShopifyDeveloperInhurenPage,
+  GrafischOntwerperInhurenPage,
+  MetaAdsSpecialistInhurenPage,
+  AiSpecialistInhurenPage,
+} from "./pages/HirePage";
 import WorkPage from "./pages/WorkPage";
 import CaseDetailPage from "./pages/CaseDetailPage";
 import InsightsOverviewPage from "./pages/InsightsOverviewPage";
@@ -109,6 +118,14 @@ export const routes: RouteObject[] = [
     Component: Layout,
     children: [
       ...localizedChildren,
+      // Dutch-only "X inhuren?" landing pages (src/app/data/hirePages.ts).
+      { path: "webdesigner-inhuren", Component: WebdesignerInhurenPage },
+      { path: "ux-designer-inhuren", Component: UxDesignerInhurenPage },
+      { path: "ux-designer-overheid", Component: UxDesignerOverheidPage },
+      { path: "shopify-developer-inhuren", Component: ShopifyDeveloperInhurenPage },
+      { path: "grafisch-ontwerper-inhuren", Component: GrafischOntwerperInhurenPage },
+      { path: "meta-ads-specialist-inhuren", Component: MetaAdsSpecialistInhurenPage },
+      { path: "ai-specialist-inhuren", Component: AiSpecialistInhurenPage },
       { path: "*", Component: NotFoundPage },
     ],
   },

@@ -117,7 +117,7 @@ export function getServiceUseCases(markdownBody: string): ServiceIncludeItem[] {
   return getHeadedItems(markdownBody, "Use cases");
 }
 
-function getHeadedItems(markdownBody: string, heading: string): ServiceIncludeItem[] {
+export function getHeadedItems(markdownBody: string, heading: string): ServiceIncludeItem[] {
   const section = extractSection(markdownBody, heading);
   if (!section) return [];
   const blocks = section.split(/(?=^### )/m).filter((b) => b.trim());

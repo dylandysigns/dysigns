@@ -58,6 +58,11 @@ const INSIGHT_SLUGS = insightFiles
   .filter((f) => f.endsWith(".md") && !f.endsWith(".nl.md"))
   .map((f) => f.replace(/\.md$/, ""));
 
+// Dutch-only landing pages, read from src/app/data/hirePages.ts so this
+// list can't drift from the routes.
+const hireSource = await fs.readFile(path.join(root, "src/app/data/hirePages.ts"), "utf-8");
+const HIRE_SLUGS = [...hireSource.matchAll(/\{ slug: "([^"]+)"/g)].map((m) => m[1]);
+
 // English routes — also mirrored under /nl below for the Dutch tree
 // (real, separately-crawlable URLs, not a client-side language toggle).
 const enRoutes = [
@@ -95,6 +100,8 @@ const routesToPrerender = [
   // mirrored under /nl — the contact form's action is a single static
   // path regardless of which language it was submitted from.
   "/thank-you",
+  // Dutch-only "X inhuren?" landing pages: no English mirror.
+  ...HIRE_SLUGS.map((slug) => `/nl/${slug}`),
 ];
 
 // Fase 3 — inject each route's captured <Seo> values into its own <head>.
@@ -149,7 +156,11 @@ function injectHead(html, meta, canonicalUrl, i18n) {
     /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/,
     // hreflang alternates inserted right after canonical — x-default
     // points at the English URL, matching the site's English-first setup.
-    `<link rel="canonical" href="${url}" />\n      <link rel="alternate" hreflang="en" href="${escapeAttr(i18n.enUrl)}" />\n      <link rel="alternate" hreflang="nl" href="${escapeAttr(i18n.nlUrl)}" />\n      <link rel="alternate" hreflang="x-default" href="${escapeAttr(i18n.enUrl)}" />`,
+    // Dutch-only pages (meta.nlOnly) have no English mirror, so they list
+    // only themselves.
+    meta.nlOnly
+      ? `<link rel="canonical" href="${url}" />\n      <link rel="alternate" hreflang="nl" href="${escapeAttr(i18n.nlUrl)}" />\n      <link rel="alternate" hreflang="x-default" href="${escapeAttr(i18n.nlUrl)}" />`
+      : `<link rel="canonical" href="${url}" />\n      <link rel="alternate" hreflang="en" href="${escapeAttr(i18n.enUrl)}" />\n      <link rel="alternate" hreflang="nl" href="${escapeAttr(i18n.nlUrl)}" />\n      <link rel="alternate" hreflang="x-default" href="${escapeAttr(i18n.enUrl)}" />`,
     'link rel="canonical"',
   );
   out = replaceTag(out, /(<meta\s+property="og:title"\s+content=")[^"]*(")/, `$1${title}$2`, 'meta property="og:title"');
