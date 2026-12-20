@@ -305,3 +305,4 @@ export const ShopifyDeveloperInhurenPage = () => <HirePage slug="shopify-develop
 export const GrafischOntwerperInhurenPage = () => <HirePage slug="grafisch-ontwerper-inhuren" />;
 export const MetaAdsSpecialistInhurenPage = () => <HirePage slug="meta-ads-specialist-inhuren" />;
 export const AiSpecialistInhurenPage = () => <HirePage slug="ai-specialist-inhuren" />;
+export const AiEngineerInhurenPage = () => <HirePage slug="ai-engineer-inhuren" />;

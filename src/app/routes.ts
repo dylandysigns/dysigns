@@ -24,6 +24,7 @@ import {
   GrafischOntwerperInhurenPage,
   MetaAdsSpecialistInhurenPage,
   AiSpecialistInhurenPage,
+  AiEngineerInhurenPage,
 } from "./pages/HirePage";
 import WorkPage from "./pages/WorkPage";
 import CaseDetailPage from "./pages/CaseDetailPage";
@@ -124,6 +125,7 @@ export const routes: RouteObject[] = [
       { path: "grafisch-ontwerper-inhuren", Component: GrafischOntwerperInhurenPage },
       { path: "meta-ads-specialist-inhuren", Component: MetaAdsSpecialistInhurenPage },
       { path: "ai-specialist-inhuren", Component: AiSpecialistInhurenPage },
+      { path: "ai-engineer-inhuren", Component: AiEngineerInhurenPage },
       { path: "*", Component: NotFoundPage },
     ],
   },

@@ -18,6 +18,7 @@ export const hirePages: HirePageDefinition[] = [
   { slug: "grafisch-ontwerper-inhuren", service: "branding" },
   { slug: "meta-ads-specialist-inhuren", service: "social-media-meta-ads" },
   { slug: "ai-specialist-inhuren", service: "ai-implementation" },
+  { slug: "ai-engineer-inhuren", service: "ai-implementation" },
 ];
 
 export function englishFallbackFor(path: string): string | undefined {

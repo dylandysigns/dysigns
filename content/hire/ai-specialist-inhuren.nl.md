@@ -49,7 +49,7 @@ Gedocumenteerd en uitgelegd, zodat het blijft werken als wij een stap terug doen
 
 ## Why DYSIGNS
 
-Een AI-oplossing die niemand prettig vindt om te gebruiken, wordt na een week genegeerd. Omdat we ook ontwerpers zijn, zorgen we dat de interface eromheen net zo goed werkt als de techniek. De vraagbaak op onze eigen site is daar een voorbeeld van. Lees meer over [AI-implementatie](/nl/ai-implementation).
+Een AI-oplossing die niemand prettig vindt om te gebruiken, wordt na een week genegeerd. Omdat we ook ontwerpers zijn, zorgen we dat de interface eromheen net zo goed werkt als de techniek. De vraagbaak op onze eigen site is daar een voorbeeld van. Wil je AI in je eigen app of platform bouwen? Lees dan over [een AI engineer inhuren](/nl/ai-engineer-inhuren) of meer over [AI-implementatie](/nl/ai-implementation).
 
 ## Frequently asked questions
 
