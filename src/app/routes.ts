@@ -18,7 +18,6 @@ import {
   WebDesignAmsterdamPage,
 } from "./pages/ServicePages";
 import {
-  WebdesignerInhurenPage,
   UxDesignerInhurenPage,
   UxDesignerOverheidPage,
   ShopifyDeveloperInhurenPage,
@@ -119,7 +118,6 @@ export const routes: RouteObject[] = [
     children: [
       ...localizedChildren,
       // Dutch-only "X inhuren?" landing pages (src/app/data/hirePages.ts).
-      { path: "webdesigner-inhuren", Component: WebdesignerInhurenPage },
       { path: "ux-designer-inhuren", Component: UxDesignerInhurenPage },
       { path: "ux-designer-overheid", Component: UxDesignerOverheidPage },
       { path: "shopify-developer-inhuren", Component: ShopifyDeveloperInhurenPage },

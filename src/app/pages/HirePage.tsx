@@ -299,7 +299,6 @@ export function HirePage({ slug }: { slug: string }) {
   );
 }
 
-export const WebdesignerInhurenPage = () => <HirePage slug="webdesigner-inhuren" />;
 export const UxDesignerInhurenPage = () => <HirePage slug="ux-designer-inhuren" />;
 export const UxDesignerOverheidPage = () => <HirePage slug="ux-designer-overheid" />;
 export const ShopifyDeveloperInhurenPage = () => <HirePage slug="shopify-developer-inhuren" />;

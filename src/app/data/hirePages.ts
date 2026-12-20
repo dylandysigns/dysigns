@@ -12,7 +12,6 @@ export interface HirePageDefinition {
 }
 
 export const hirePages: HirePageDefinition[] = [
-  { slug: "webdesigner-inhuren", service: "web-design" },
   { slug: "ux-designer-inhuren", service: "ux-ui-design" },
   { slug: "ux-designer-overheid", service: "ux-ui-design" },
   { slug: "shopify-developer-inhuren", service: "shopify-development" },
@@ -21,7 +20,6 @@ export const hirePages: HirePageDefinition[] = [
   { slug: "ai-specialist-inhuren", service: "ai-implementation" },
 ];
 
-/** "/webdesigner-inhuren" -> "/web-design": where the EN toggle should go. */
 export function englishFallbackFor(path: string): string | undefined {
   const page = hirePages.find((p) => `/${p.slug}` === path);
   return page ? `/${page.service}` : undefined;
