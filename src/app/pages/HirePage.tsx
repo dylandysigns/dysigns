@@ -9,6 +9,7 @@ import {
   getHeadedItems,
   getLocalizedContent,
   getSectionParagraph,
+  getSectionParagraphs,
 } from "../content/loadContent";
 import { serviceSchema, faqPageSchema, breadcrumbListSchema } from "../seo/schema";
 import { renderInlineMarkdown } from "../utils/inlineMarkdown";
@@ -58,6 +59,17 @@ export function HirePage({ slug }: { slug: string }) {
   const steps = getHeadedItems(entry.rawBody, "How it works");
   const why = getSectionParagraph(entry.rawBody, "Why DYSIGNS");
   const shortLabel = fm.heading.replace(/\?$/, "");
+  // Optional "## Extra: <Dutch heading>" sections, rendered in file order
+  // after "Wanneer huur je ons in?": "### " items become cards, plain text
+  // becomes paragraphs.
+  const extras = [...entry.rawBody.matchAll(/^## (Extra: .+)$/gm)].map((m) => {
+    const key = m[1].trim();
+    const items = getHeadedItems(entry.rawBody, key);
+    const all = getSectionParagraphs(entry.rawBody, key);
+    const firstItem = all.findIndex((p) => p.startsWith("### "));
+    const paragraphs = firstItem === -1 ? all : all.slice(0, firstItem);
+    return { heading: key.replace(/^Extra:\s*/, ""), items, paragraphs };
+  });
 
   const breadcrumb = [
     { label: "Home", href: "/" },
@@ -172,6 +184,49 @@ export function HirePage({ slug }: { slug: string }) {
           </div>
         </div>
       )}
+
+      {/* ── EXTRA SECTIONS ── */}
+      {extras.map((extra) => (
+        <div key={extra.heading} className="border-t" style={sectionBorder}>
+          <div className="max-w-[1100px] mx-auto px-6 md:px-12 py-14 md:py-16">
+            <h2 style={h2Style}>{extra.heading}</h2>
+            {extra.paragraphs.map((p) => (
+              <p
+                key={p.slice(0, 40)}
+                className="mt-5"
+                style={{
+                  maxWidth: "44rem",
+                  fontFamily: "var(--font-brand)",
+                  fontSize: "clamp(1rem,1.6vw,1.15rem)",
+                  lineHeight: 1.75,
+                  color: "rgba(var(--page-fg-rgb), .72)",
+                }}
+              >
+                {renderInlineMarkdown(p)}
+              </p>
+            ))}
+            {extra.items.length > 0 && (
+              <div className={`mt-8 ${extra.items.length % 2 === 0 ? "hire-grid hire-grid--even" : "hire-grid"}`}>
+                {extra.items.map((item) => (
+                  <div
+                    key={item.title}
+                    className="p-6 md:p-7 rounded-xl"
+                    style={{
+                      border: "1px solid rgba(var(--page-fg-rgb), .06)",
+                      background: "rgba(var(--page-fg-rgb), .02)",
+                    }}
+                  >
+                    <h3 style={h3Style}>{item.title}</h3>
+                    <p className="mt-3" style={bodyStyle}>
+                      {renderInlineMarkdown(item.description)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      ))}
 
       {/* ── HOW IT WORKS ── */}
       {steps.length > 0 && (
