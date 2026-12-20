@@ -14,9 +14,7 @@ export interface HirePageDefinition {
 export const hirePages: HirePageDefinition[] = [
   { slug: "ux-designer-inhuren", service: "ux-ui-design" },
   { slug: "ux-designer-overheid", service: "ux-ui-design" },
-  { slug: "shopify-developer-inhuren", service: "shopify-development" },
-  { slug: "grafisch-ontwerper-inhuren", service: "branding" },
-  { slug: "meta-ads-specialist-inhuren", service: "social-media-meta-ads" },
+  { slug: "social-media-manager-inhuren", service: "social-media-meta-ads" },
   { slug: "ai-specialist-inhuren", service: "ai-implementation" },
   { slug: "ai-engineer-inhuren", service: "ai-implementation" },
 ];

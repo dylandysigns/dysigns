@@ -301,8 +301,6 @@ export function HirePage({ slug }: { slug: string }) {
 
 export const UxDesignerInhurenPage = () => <HirePage slug="ux-designer-inhuren" />;
 export const UxDesignerOverheidPage = () => <HirePage slug="ux-designer-overheid" />;
-export const ShopifyDeveloperInhurenPage = () => <HirePage slug="shopify-developer-inhuren" />;
-export const GrafischOntwerperInhurenPage = () => <HirePage slug="grafisch-ontwerper-inhuren" />;
-export const MetaAdsSpecialistInhurenPage = () => <HirePage slug="meta-ads-specialist-inhuren" />;
+export const SocialMediaManagerInhurenPage = () => <HirePage slug="social-media-manager-inhuren" />;
 export const AiSpecialistInhurenPage = () => <HirePage slug="ai-specialist-inhuren" />;
 export const AiEngineerInhurenPage = () => <HirePage slug="ai-engineer-inhuren" />;

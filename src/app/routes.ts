@@ -20,9 +20,7 @@ import {
 import {
   UxDesignerInhurenPage,
   UxDesignerOverheidPage,
-  ShopifyDeveloperInhurenPage,
-  GrafischOntwerperInhurenPage,
-  MetaAdsSpecialistInhurenPage,
+  SocialMediaManagerInhurenPage,
   AiSpecialistInhurenPage,
   AiEngineerInhurenPage,
 } from "./pages/HirePage";
@@ -121,9 +119,7 @@ export const routes: RouteObject[] = [
       // Dutch-only "X inhuren?" landing pages (src/app/data/hirePages.ts).
       { path: "ux-designer-inhuren", Component: UxDesignerInhurenPage },
       { path: "ux-designer-overheid", Component: UxDesignerOverheidPage },
-      { path: "shopify-developer-inhuren", Component: ShopifyDeveloperInhurenPage },
-      { path: "grafisch-ontwerper-inhuren", Component: GrafischOntwerperInhurenPage },
-      { path: "meta-ads-specialist-inhuren", Component: MetaAdsSpecialistInhurenPage },
+      { path: "social-media-manager-inhuren", Component: SocialMediaManagerInhurenPage },
       { path: "ai-specialist-inhuren", Component: AiSpecialistInhurenPage },
       { path: "ai-engineer-inhuren", Component: AiEngineerInhurenPage },
       { path: "*", Component: NotFoundPage },
