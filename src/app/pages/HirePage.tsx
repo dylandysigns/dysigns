@@ -330,7 +330,7 @@ export function HirePage({ slug }: { slug: string }) {
                 textUnderlineOffset: "4px",
               }}
             >
-              Meer over {serviceHeading.charAt(0).toLowerCase() + serviceHeading.slice(1)}
+              Meer over {/^[A-Z][a-z]/.test(serviceHeading) ? serviceHeading.charAt(0).toLowerCase() + serviceHeading.slice(1) : serviceHeading}
             </TransitionLink>
           </div>
         </div>
