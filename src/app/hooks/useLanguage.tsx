@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useMemo, useCallback, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router";
+import { englishFallbackFor } from "../data/hirePages";
 
 export type Lang = "en" | "nl";
 
@@ -976,6 +977,9 @@ export function toLangPath(pathname: string, lang: Lang): string {
   }
   if (!isNl) return pathname;
   const stripped = pathname.slice(3); // remove leading "/nl"
+  // Dutch-only pages have no English mirror: go to the related service page.
+  const fallback = englishFallbackFor(stripped.replace(/\/$/, ""));
+  if (fallback) return fallback;
   return stripped === "" ? "/" : stripped;
 }
 

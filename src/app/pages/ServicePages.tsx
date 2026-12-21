@@ -6,6 +6,7 @@ import { ServiceCarousel } from "../components/services/ServiceCarousel";
 import { FaqAccordionItem } from "../components/FaqAccordionItem";
 import { FaqChat } from "../components/home/FaqChat";
 import {
+  getContent,
   getLocalizedContent,
   getServiceIncludes,
   getServiceUseCases,
@@ -21,6 +22,8 @@ import {
   type ServiceSlug,
 } from "../data/serviceTaxonomy";
 import { useLanguage } from "../hooks/useLanguage";
+import { hirePages } from "../data/hirePages";
+import { TransitionLink } from "../components/TransitionLink";
 
 /**
  * The five active service pages, plus Shopify development as a subpage
@@ -102,6 +105,9 @@ function ServicePage({
     floatingImageY.current?.(e.clientY);
   };
   const otherServices = getOtherServices(slug, lang);
+  const relatedHirePages = hirePages
+    .filter((p) => p.service === slug)
+    .map((p) => ({ slug: p.slug, heading: getContent(`hire/${p.slug}.nl.md`).frontmatter.heading }));
   const whyHeading = customWhyHeading ? customWhyHeading[lang] : t("services.whyHeadingDefault");
   const whyText = getSectionParagraph(entry.rawBody, whyHeading);
   const whoText = getSectionParagraph(entry.rawBody, "Who it is for");
@@ -553,6 +559,44 @@ function ServicePage({
             @media (min-width: 768px) { .use-case-grid { grid-template-columns: repeat(2, 1fr); } }
             @media (min-width: 1024px) { .use-case-grid { grid-template-columns: repeat(3, 1fr); } }
           `}</style>
+        </div>
+      )}
+
+      {/* ── HIRE LINKS — Dutch only: points to the "X inhuren?" landing
+           pages that belong to this service (content/hire/). ── */}
+      {lang === "nl" && relatedHirePages.length > 0 && (
+        <div className="border-t" style={{ borderColor: "rgba(var(--page-fg-rgb), .06)" }}>
+          <div className="max-w-[1100px] mx-auto px-6 md:px-12 py-12 md:py-14">
+            <h2
+              style={{
+                fontFamily: "var(--font-brand)",
+                fontSize: "clamp(1.15rem,2vw,1.5rem)",
+                fontWeight: 700,
+                letterSpacing: "-.02em",
+                color: "var(--page-fg)",
+              }}
+            >
+              Liever tijdelijk versterking in je team?
+            </h2>
+            <ul className="mt-5 flex flex-wrap gap-3">
+              {relatedHirePages.map((p) => (
+                <li key={p.slug}>
+                  <TransitionLink
+                    to={`/nl/${p.slug}`}
+                    className="inline-block rounded-full px-5 py-3 transition-opacity hover:opacity-80"
+                    style={{
+                      border: "1px solid rgba(var(--page-fg-rgb), .14)",
+                      fontSize: ".92rem",
+                      fontWeight: 600,
+                      color: "var(--page-fg)",
+                    }}
+                  >
+                    {p.heading}
+                  </TransitionLink>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       )}
 
