@@ -9,6 +9,7 @@ import "./portal-hero.css";
 import { createSpace, type Space } from "./portalSpace";
 import { arriveAt, type Travel } from "./portalTravel";
 import { EMBLEM_SPIN_REST, PLANET_SHARE, emblemWidthPx, type Emblem } from "./portalEmblem";
+import { createHeroChrome } from "./heroChrome";
 import { PARTNERS } from "./copy";
 import { TransitionLink } from "../src/app/components/TransitionLink";
 import { useLanguage } from "../src/app/hooks/useLanguage";
@@ -111,6 +112,7 @@ export default function PortalHero() {
   const rootRef = useRef<HTMLDivElement>(null);
   const landRef = useRef<HTMLCanvasElement>(null);
   const cardCanvasRef = useRef<HTMLCanvasElement>(null);
+  const chromeRef = useRef<HTMLDivElement>(null);
   const api = useRef<{ forward: () => void; hover: (on: boolean) => void; warpTo: (path: string | null) => boolean; toWork: () => void; flyTo: (path: string) => boolean } | null>(null);
 
   useEffect(() => {
@@ -192,6 +194,16 @@ export default function PortalHero() {
       // (the splash plays with the page at the top, so the hero is on screen when it leaves)
       afterSplash(() => land.start());
     } else land?.renderOnce();
+
+    /* The liquid chrome of the opening screen comes in as the splash leaves. Every flight out of the
+       opening screen moves `travel`, so that one number also takes you past the chrome. */
+    const chrome = createHeroChrome(chromeRef.current!, reduced);
+    afterSplash(() => chrome.play());
+    const placeChrome = () => {
+      if (!land || simple) return chrome.place(scene === "a" ? 0 : 1, 0, 0);
+      const s = land.state;
+      chrome.place(scene === "b" ? 1 : Math.min(1, Math.max(s.travel / 0.6, s.room, 0)), s.mx, s.my);
+    };
 
     gsap.set(q(".ph-b [data-rise]"), { autoAlpha: 0, y: 14 });
 
@@ -684,6 +696,7 @@ export default function PortalHero() {
     };
     const tick = () => {
       tickScrub();
+      placeChrome();
       if (!land || offscreen) return;
       const s = land.state;
       s.mx += ((ptr.x / (window.innerWidth || 1) - 0.5) * 2 - s.mx) * 0.05;
@@ -862,12 +875,15 @@ export default function PortalHero() {
       lock(false);
       land?.destroy();
       card?.destroy();
+      chrome.destroy();
     };
   }, []);
 
   return (
     <div ref={rootRef} className={`ph${noGl ? " ph--nogl" : ""}`} data-scene="a">
       <canvas ref={landRef} className="ph-land" aria-hidden="true" />
+      {/* filled by heroChrome.ts */}
+      <div ref={chromeRef} className="ph-chrome" aria-hidden="true" />
       {/* shown only while the flight is stopped halfway (the ph--paused class) */}
       <div className="ph-midhint" aria-hidden="true">
         <span>{t("hero.keepScrolling")}</span>

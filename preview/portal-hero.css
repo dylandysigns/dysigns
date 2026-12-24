@@ -52,6 +52,42 @@ html.ph-lock body {
   height: 100%;
   display: block;
 }
+/* The liquid chrome of the opening screen (heroChrome.ts). Its black falls away against the stars;
+   the middle is dimmed a little, so the headline on top keeps its contrast. */
+.ph-chrome {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+.ph-chrome :is(video, img) {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+}
+.ph-chrome::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(46% 26% at 50% 47%, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.5) 55%, transparent);
+}
+@media (max-width: 719px) {
+  .ph-chrome :is(video, img) {
+    top: 44%;
+    width: 225vw;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .ph-chrome::after {
+    background: radial-gradient(80% 24% at 50% 47%, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.34) 55%, transparent);
+  }
+}
 /* No WebGL: still light in two corners, and a pool of light behind the emblem */
 .ph--nogl .ph-land {
   background:
